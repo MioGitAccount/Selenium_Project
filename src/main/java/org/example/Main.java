@@ -21,6 +21,7 @@ public class Main {
 
         homePage.clickLogIn();
         loginPage.logIn("Mio","Mio123");
+        //new
 
     }
 }
