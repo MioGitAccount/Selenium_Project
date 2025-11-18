@@ -19,11 +19,25 @@ public class HomePage {
     }
     @FindBy(css = "#menu-item-2330 > a")
     private WebElement loginButton;
+    @FindBy(css = "#menu-item-2333 > a")
+    private WebElement nameHolder;
+    @FindBy(css = "#menu-item-1310 > a")
+    private WebElement shopButton;
 
     public void clickLogIn(){
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(15));
         wait.until(ExpectedConditions.elementToBeClickable(loginButton));
         loginButton.click();
+    }
+    public void clickOnShop(){
+        WebDriverWait wait = new WebDriverWait(driver,Duration.ofSeconds(15));
+        wait.until(ExpectedConditions.elementToBeClickable(shopButton));
+        shopButton.click();
+    }
+    public String getUserName(){
+        WebDriverWait wait = new WebDriverWait(driver,Duration.ofSeconds(15));
+        wait.until(ExpectedConditions.visibilityOfAllElements(nameHolder));
+        return nameHolder.getText();
     }
 
 

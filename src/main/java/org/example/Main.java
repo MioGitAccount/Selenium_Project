@@ -2,8 +2,7 @@ package org.example;
 
 
 import Driver.DriverSingleton;
-import Pages.HomePage;
-import Pages.LoginPage;
+import Pages.*;
 import Util.FrameworkProperties;
 import org.openqa.selenium.WebDriver;
 
@@ -20,7 +19,20 @@ public class Main {
         LoginPage loginPage = new LoginPage();
 
         homePage.clickLogIn();
-        loginPage.logIn("Mio","Mio123");
+        //loginPage.logIn("Mio","Mio123");
+        //System.out.println(loginPage.getIncorrectDivText());
+        loginPage.logIn("laurentiu@bitheap.tech","123456");
+        System.out.println(homePage.getUserName());
+
+//        PasswordAlert passwordAlert = new PasswordAlert();
+//        passwordAlert.dismissAlert();
+
+        homePage.clickOnShop();
+        ShopPage shopPage =  new ShopPage();
+        shopPage.addFirstElementToCart();
+        shopPage.proceedToPay();
+        CartPage cartPage = new CartPage();
+        cartPage.proceedToCheckout();
         //new
 
     }
